@@ -3,58 +3,55 @@ class Instructions extends Phaser.Scene {
         super('InstructionsScene')
     }
 
-    create(){
-
-        //console log
-        console.log('InstructionsScenne')
-            
-        //Create a black background
-
+    create() {
         this.add.rectangle(400, 300, this.game.config.width, this.game.config.height, 0x313131)
+        this.add.sprite(110, 300, 'player', 2).setScale(6)
 
-        //Add character sprite as decoration
-
-        this.add.sprite(150, 300, 'player', 2).setScale(10)
-
-        //Add title text
-
-        this.add.text(400, 100, 'Instructions', {
+        this.add.text(400, 60, 'Instructions', {
             fontFamily: 'Comic Sans MS',
-            fontSize: '100px',
+            fontSize: '70px',
             color: '#FFFFFF'
         }).setOrigin(0.5)
 
-        // Add One Player Text
+        const body = { fontFamily: 'Comic Sans MS', fontSize: '15px', color: '#FFFFFF', lineSpacing: 2 }
+        this.add.text(225, 125,
+            'IN THE AIR\n' +
+            '  LEFT / RIGHT  - spin (backflips & frontflips)\n' +
+            '  UP  - Superman (huge points, takes a while!)\n' +
+            '  DOWN  - Stand-Up       SPACE  - Kick-Out\n' +
+            '  Land a trick on the ground and you crash!\n\n' +
+            'ON THE GROUND\n' +
+            '  LEFT / RIGHT  - scoot back and forth\n\n' +
+            'Land tricks in a row to build your COMBO (up to x5).\n' +
+            'Mix flips and tricks for a variety bonus, and land\n' +
+            'flat for a PERFECT LANDING. Grab coins, helmets (+1 life)\n' +
+            'and stars (2x score).\n\n' +
+            'Watch out for GARRETT BOBBY FERGUSON! Dodge his spit\n' +
+            'and land tricks to hit him before he gets away.',
+            body)
 
-        this.onePlayer = this.add.text(400, 500, "Use the left and right arrow keys to spin! \n Use the up arrow key to do a trick! \n Careful though! If you don't time your trick right,\n you'll crash!\n", {
+        // Pickup legend
+        const legend = { fontFamily: 'Comic Sans MS', fontSize: '15px', color: '#FFD700' }
+        this.add.image(280, 500, 'coin').setScale(1.5)
+        this.add.text(295, 500, 'Coin', legend).setOrigin(0, 0.5)
+        this.add.image(380, 500, 'helmet').setScale(1.2)
+        this.add.text(400, 500, '+1 Life', legend).setOrigin(0, 0.5)
+        this.add.image(500, 500, 'star').setScale(1.5)
+        this.add.text(518, 500, '2x Score', legend).setOrigin(0, 0.5)
+        this.add.image(110, 480, 'gbf').setScale(0.5)
+
+        const click = this.add.text(400, 555, 'Click here to start', {
             fontFamily: 'Comic Sans MS',
-            fontSize: '20px',
-            color: '#FFFFFF' 
-
+            fontSize: '24px',
+            color: '#FF4444'
         }).setOrigin(0.5)
+        this.tweens.add({ targets: click, alpha: 0.4, duration: 600, yoyo: true, repeat: -1 })
 
-        //Click to start stuff
-
-        this.click = this.add.text(400, 550, "Click here to start", {
-            fontFamily: 'Comic Sans MS',
-            fontSize: '20px',
-            color: '#AA0000' 
-
-        }).setOrigin(0.5)
-
-        this.click.setInteractive()
-        this.click.on('pointerdown', (pointer) =>  {
+        const go = () => {
             this.sound.play('ui')
             this.scene.start('PlayScene')
-
-        
-            // Your code here
-        });
-
-
-    }
-
-    update(){
-            
+        }
+        this.input.once('pointerdown', go)
+        this.input.keyboard.once('keydown-ENTER', go)
     }
 }

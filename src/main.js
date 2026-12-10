@@ -3,7 +3,9 @@
 // Make the Fake: Broken Bonez from Regular Show
 // A 2D game where you do tricks to get points and try not to break your bonez!
 
-// The game usis audio, a particle emitter, a state machine, tilesprites, a spritesheet, bitmap text/custom font, physics, colliders and more!
+// Features: coins, combo multiplier, 4 tricks, varied ramps, power-ups,
+// a Garrett Bobby Ferguson boss fight, and a saved top-5 leaderboard.
+// The game uses audio, a particle emitter, a state machine, tilesprites, a spritesheet, bitmap text/custom font, physics, colliders and more!
 let config = {
     type: Phaser.AUTO,
     width: 800,
@@ -22,16 +24,11 @@ let config = {
 
 const game = new Phaser.Game(config)
 
-let cursors
 let { height, width } = game.config
-console.log(height, width)
 
 //Border Size
 let borderUISize = game.config.height / 15
 let borderPadding = borderUISize / 3
 
-
-// reserve keyboard bindings
-let keyFIRE, keyRESET, keyLEFT, keyRIGHT, keySPACE
 
 //

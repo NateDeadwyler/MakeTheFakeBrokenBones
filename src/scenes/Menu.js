@@ -3,53 +3,43 @@ class Menu extends Phaser.Scene {
         super('MenuScene')
     }
 
-    create(){
-    //Create some global variables
-    this.sys.game.globals = {
-        highScore: 1275630,
-        score: 0,
-        score2: 50000,
-        score3: 100000,
-    }
-        
-    //Create a black background
-   
-    this.add.rectangle(400, 300, this.game.config.width, this.game.config.height, 0x313131)
-    
-    //Add character sprite as decoration
-   
-    this.add.sprite(150, 300, 'player', 2).setScale(10)
-   
-    //Add title text
-   
-    this.add.text(400, 100, 'Broken Bonez', {
-        fontFamily: 'font1',
-        fontSize: '90px',
-        color: '#FFFFFF'
-    }).setOrigin(0.5)
-    
-    // Add One Player Text
+    create() {
+        this.add.rectangle(400, 300, this.game.config.width, this.game.config.height, 0x313131)
 
-    this.onePlayer = this.add.text(550, 400, 'One Player', {
-        fontFamily: 'font1',
-        fontSize: '50px',
-        color: '#FFFFFF' 
+        // Character sprite as decoration
+        this.add.sprite(150, 300, 'player', 2).setScale(10)
 
-    }).setOrigin(0.5)
+        this.add.text(400, 100, 'Broken Bonez', {
+            fontFamily: 'font1',
+            fontSize: '90px',
+            color: '#FFFFFF'
+        }).setOrigin(0.5)
 
-    // Add Click to start text
-    this.add.text(400, 500, 'Click to start', {
-        fontFamily: 'font1',
-        fontSize: '40px',
-        color: '#FF2222',
-    }).setOrigin(0.5)
+        const best = HighScores.best()
+        this.add.text(550, 300, `Best: ${best.name}  ${best.score.toLocaleString()}`, {
+            fontFamily: 'font1',
+            fontSize: '26px',
+            color: '#FFD700'
+        }).setOrigin(0.5)
 
-    //Click to next screen
-    this.input.once('pointerdown', (pointer) =>  {
-        console.log('Screen clicked!');
-        this.sound.play('ui')
-        this.scene.start('InstructionsScene')
-        
-    })
+        this.add.text(550, 400, 'One Player', {
+            fontFamily: 'font1',
+            fontSize: '50px',
+            color: '#FFFFFF'
+        }).setOrigin(0.5)
+
+        const start = this.add.text(400, 500, 'Click to start', {
+            fontFamily: 'font1',
+            fontSize: '40px',
+            color: '#FF2222',
+        }).setOrigin(0.5)
+        this.tweens.add({ targets: start, alpha: 0.4, duration: 600, yoyo: true, repeat: -1 })
+
+        const go = () => {
+            this.sound.play('ui')
+            this.scene.start('InstructionsScene')
+        }
+        this.input.once('pointerdown', go)
+        this.input.keyboard.once('keydown-ENTER', go)
     }
 }
